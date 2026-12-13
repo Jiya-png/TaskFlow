@@ -17,6 +17,8 @@ Update this file after each task and phase with evidence, issues and the next ac
 
 - P0-06 Added GitHub Actions for pushes and pull requests. Local checks passed on Node 22.14.0 with npm 11.12.1. Clean install, lint, formatting, two workspace smoke tests, Vite build and audit (zero vulnerabilities).
 
+- Committed the architecture and setup in 64ec8a9. [GitHub Actions run 1](https://github.com/Jiya-png/TaskFlow/actions/runs/49180538400) passed on main.
+
 ## Approved decisions
 
 - C01-02 Project options alone skip pagination (100 maximum). Phase 4 delivers core workflows and Phase 5 completes mandatory features.
@@ -30,14 +32,13 @@ Update this file after each task and phase with evidence, issues and the next ac
 
 ## Pending
 
-- G0 Verify the hosted CI run on Jiya-png/TaskFlow.
 - P0-07 CodeZero 2.3.2 installed and Codex CLI signed in. Frigga login confirmed by user. Verify checkout indexing, selected provider and Planned mode inspection in VS Code. Record actual evidence in docs/CODEZERO_LOG.md.
 - Phases 1-7 remain pending per [roadmap](docs/ROADMAP.md).
 
 ## Known bugs and blockers
 
-No known skeleton bugs. G0 remains open because hosted CI is awaiting verification and the CodeZero graph has not been verified.
+No known skeleton bugs. G0 remains open because CodeZero inspection is unverified.
 
 ## Next task
 
-P0-07 Verify CodeZero inspection. Also confirm a successful hosted CI run before closing Phase 0.
+P0-07 Run Code Zero: Show Indexing Status in VS Code. Confirm TaskFlow is indexed, then open CodeZero chat with Codex in Planned mode and use the proposed prompt in [the log](docs/CODEZERO_LOG.md). Verify the response against the checkout before recording it.
