@@ -1,0 +1,8 @@
+docs/PRD.md
+docs/ARCHITECTURE.md
+docs/ROADMAP.md
+docs/API.md
+docs/DATABASE.md
+package-lock.json
+**/dist/
+**/coverage/
