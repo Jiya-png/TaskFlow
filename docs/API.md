@@ -9,7 +9,7 @@ Success (single): `{ "success": true, "data": { ... } }`
 List: `{ "success": true, "data": [ ... ], "pagination": { "page": 1, "limit": 20, "total": 35, "pages": 2 } }`
 Error: `{ "success": false, "error": { "code": "VALIDATION_ERROR", "message": "Invalid request", "details": [] } }` (details only for safe validation errors).
 
-**Status codes:** `200` read/update, `201` create, `204` delete/logout/password change (empty body), `400` malformed or invalid input (`VALIDATION_ERROR`), `401` unauthenticated, `403` CSRF/origin rejection, `404` missing or not-owned resource, `409` duplicate or limit reached, `429` rate limit, `500` unexpected.
+**Status codes:** `200` read/update, `201` create, `204` delete/logout/password change (empty body), `400` malformed or invalid input (`VALIDATION_ERROR`), `401` unauthenticated, `403` CSRF/origin rejection, `404` missing or not-owned resource, `409` duplicate or limit reached, `429` rate limit, `500` unexpected. JSON bodies above 10 KB return `413 VALIDATION_ERROR`.
 
 **Error codes:** `VALIDATION_ERROR`, `UNAUTHENTICATED`, `INVALID_CREDENTIALS`, `CSRF_REJECTED`, `NOT_FOUND`, `DUPLICATE_EMAIL`, `DUPLICATE_PROJECT`, `LIMIT_REACHED`, `RATE_LIMITED`, `INTERNAL_ERROR`.
 
@@ -44,7 +44,7 @@ Error: `{ "success": false, "error": { "code": "VALIDATION_ERROR", "message": "I
 
 ## 3. Health
 - `GET /health` → `200 { "success": true, "data": { "status": "ok" } }`. No DB check; used by Render's health check.
-- `GET /health/ready` → `200` when MongoDB is connected, otherwise `503`.
+- `GET /health/ready` → `200` when MongoDB is connected, otherwise `503` with error code `DB_UNAVAILABLE`. The success data is `{"status":"ready"}`.
 
 ## 4. Authentication
 ### POST `/auth/register`

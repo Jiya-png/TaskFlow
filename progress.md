@@ -1,6 +1,6 @@
 # TaskFlow progress
 
-Current phase - Phase 0, repository setup. Phase 1 requires separate approval.
+Phase 0 repository setup is complete. G0 is closed. Current phase is Phase 1, approved by the user.
 Update this file after each task and phase with evidence, issues and the next action.
 
 ## Completed
@@ -19,6 +19,24 @@ Update this file after each task and phase with evidence, issues and the next ac
 
 - Committed the architecture and setup in 64ec8a9. [GitHub Actions run 1](https://github.com/Jiya-png/TaskFlow/actions/runs/49180538400) passed on main.
 
+- P0-07 Completed the [CodeZero inspection](docs/CODEZERO_LOG.md#p0-07-checkout-inspection). CodeZero 2.3.2 installed, Codex CLI signed in and Frigga login confirmed by the user. CodeZero indexed 20 files and Codex inspected the checkout in Planned mode.
+
+- P1-01 Separated app factory and listener.
+
+- P1-02 Added strict startup configuration.
+
+- P1-03 Configured pool of 10, shutdown and fatal error handling.
+
+- P1-04 Added request IDs, restricted logs, Helmet, JSON limit, cookie parsing, origin checks and error responses.
+
+- P1-05 Added independent liveness and readiness endpoints.
+
+- P1-06 Defined users, sessions, projects and tasks with Database v2 indexes.
+
+- P1-07 Added repeatable index creation without dropping unrelated indexes. All 19 server tests passed with MongoDB 8.2.11.
+
+- P1-08 Local portion complete. Vite forwards paths, headers and cookies in the loopback test. Added a readiness screen and Vercel template. Lint, build and 21 tests passed with MongoDB 8.3.16. Upgraded the test package to v12 and npm reported zero vulnerabilities.
+
 ## Approved decisions
 
 - C01-02 Project options alone skip pagination (100 maximum). Phase 4 delivers core workflows and Phase 5 completes mandatory features.
@@ -32,13 +50,14 @@ Update this file after each task and phase with evidence, issues and the next ac
 
 ## Pending
 
-- P0-07 CodeZero 2.3.2 installed and Codex CLI signed in. Frigga login confirmed by user. Verify checkout indexing, selected provider and Planned mode inspection in VS Code. Record actual evidence in docs/CODEZERO_LOG.md.
-- Phases 1-7 remain pending per [roadmap](docs/ROADMAP.md).
+- P1-08 Prepared the free Render Blueprint. Provider connections, deployment and live verification remain outstanding.
+
+- P1-08 Hosted deployment, cookie round trip, measured proxy hops and cold-start checks. Phases 2-7 remain pending per [roadmap](docs/ROADMAP.md).
 
 ## Known bugs and blockers
 
-No known skeleton bugs. G0 remains open because CodeZero inspection is unverified.
+Atlas, Render and Vercel are unprovisioned. Hosted checks pending.
 
 ## Next task
 
-P0-07 Run Code Zero: Show Indexing Status in VS Code. Confirm TaskFlow is indexed, then open CodeZero chat with Codex in Planned mode and use the proposed prompt in [the log](docs/CODEZERO_LOG.md). Verify the response against the checkout before recording it.
+P1-08 Provision Atlas, Render and Vercel following the [deployment guide](docs/DEPLOYMENT.md). G1 stays open until live checks pass.

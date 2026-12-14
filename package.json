@@ -16,7 +16,10 @@
     "test": "npm test --workspaces",
     "test:client": "npm test -w client",
     "test:server": "npm test -w server",
-    "build": "npm run build -w client"
+    "build": "npm run build -w client",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "db:sync-indexes": "npm run db:sync-indexes -w server"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

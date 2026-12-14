@@ -6,3 +6,4 @@ docs/DATABASE.md
 package-lock.json
 **/dist/
 **/coverage/
+.code0/
